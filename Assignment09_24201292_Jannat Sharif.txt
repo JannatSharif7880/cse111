@@ -1,0 +1,255 @@
+//Task01
+//a
+public class Pokemon {
+  public String name;
+  public int pow;
+  public String move;
+  public Pokemon(String x){
+    this.name=x;
+  }
+  public void attack(){
+    System.out.println(name+" attacks with a basic move!");
+  }
+  public void  attack(String y){
+    this.move=y;
+    System.out.println(name+" uses "+move+"!");
+  }
+  public void attack(String z, int a){
+    this.move=z;
+    this.pow=a;
+       System.out.println(name+" uses "+move+"  with power "+pow+"!");
+  }
+} 
+
+
+//b
+//As method overloading is occuring so it is compile-time polymorphism. 
+
+
+
+
+
+//Task02
+public class Mango extends Fruit{
+  public Mango(){
+    super(true, "Mango");
+  }
+  public String toString(){
+    return "Mangos are bad for you";
+  }
+}
+
+
+public class Jackfruit extends Fruit{
+  public Jackfruit(){
+    super(false, "Jackfruit");
+  }
+  public String toString(){
+    return "Jackfruit are good  for you";
+  }
+}
+
+
+
+
+
+//Task03
+public class CSEStudent extends Student {
+    public String msg = "I want to transfer to CSE";
+
+    public String shout(){
+        return msg;
+    }
+}
+
+
+public class CSE111Student extends Student {
+    public String msg="I love Java Programming";
+     
+ public String shout() {
+        return msg;
+    }  
+}
+
+
+
+
+
+
+//Task04
+public class PlatinumCard extends CreditCard  {
+  public PlatinumCard (String x,String y){
+    super(x,y,100);
+  }
+  public void spendCash(int a){
+     System.out.println("Previous Reward Points: "+super.rewardPoints);
+    super.rewardPoints=rewardPoints+(a/100)*2;
+     System.out.println("Reward points after spending "+a+" taka: "+super.rewardPoints);
+  }
+ }
+    
+
+public class SignatureCard extends CreditCard  {
+  public int member=5;
+  public SignatureCard (String x,String y){
+    super(x,y,200);
+  }
+  public void spendCash(int a){
+     System.out.println("Previous Reward Points: "+super.rewardPoints);
+    super.rewardPoints=rewardPoints+(a/100)*4;
+     System.out.println("Reward points after spending "+a+" taka: "+super.rewardPoints);
+  }
+  public void cardDetails(){
+  super.cardDetails();
+  System.out.println("Possible Number of Companions for Lounge: "+member);
+  }
+}
+
+
+
+
+//Task05
+public class Character {
+  public String name;
+  public int level;
+  
+  public Character(String name, int level) {
+    this.name = name;
+    this.level = level;
+  }
+  
+  public void specialMove() {
+    System.out.println("Character uses a generic move.");
+  }
+  public boolean equals(Warrior a){
+    if(this.name.equals(a.name)){
+      if(this.level==a.level){
+      return true;
+    }
+    else {
+      return false;
+    }
+  }
+       else {
+      return false;
+    }
+}
+}
+
+
+public class Warrior extends  Character {
+  public Warrior(String x,int a){
+    super(x,a);
+  }
+  public void specialMove(){
+      System.out.println(name+"  performs a heavy sword slash!");
+  }
+}
+
+
+public class Mage extends  Character {
+  public Mage(String x,int a){
+    super(x,a);
+  }
+  public void specialMove(){
+      System.out.println(name+"  casts a powerful fireball!");
+  }
+}
+
+
+ public class Paladin extends Warrior {
+ public Paladin(String x,int a){
+    super(x,a);
+  }
+  public void specialMove(){
+      System.out.println(name+"   unleashes a holy strike!");
+  }
+}
+
+
+
+
+
+//Task06
+public class Garage {
+  public Car[] cars;
+  public Bike[] bikes;
+  public int count =0;
+  public int counter=0;
+  public Garage(int a,int b){
+    this.cars=new Car[a];
+    this.bikes=new Bike[b];
+  }
+  public void addVehicle(Vehicle c1){
+    if(c1 instanceof Car){
+      if(count<cars.length){
+        cars[count]=(Car)c1;
+        System.out.println("A "+cars[count].getBrand()+" CAR has been added to the Garage");
+        count++;
+      }
+      else{
+      System.out.println("Can't add more Cars! Capacity: "+cars.length);  
+    }
+    }
+    else if(c1 instanceof Bike){
+      if(counter<bikes.length){
+        bikes[counter]=(Bike)c1;
+        System.out.println("A "+bikes[counter].getBrand()+" BIKE has been added to the Garage");
+        counter++;
+      }
+      else{
+      System.out.println("Can't add more bikes! Capacity: "+bikes.length);  
+    }
+    }
+  }
+}
+
+
+
+public class Car extends Vehicle{
+  public String model;
+  public int doors;
+  public boolean ai;
+  public Car(String x,String y,int a,int b,int c,boolean t){
+    super(x,a);
+    setWheels(c);
+    model=y;
+    doors=b;
+    ai=t;
+  }
+  public String toString(){
+   return super.toString()+" , Model: "+this.model+" ,Doors: "+doors+" ,AI: "+ai;
+  }
+  public void startAutoPilot(){
+    if(this.ai==true){
+      System.out.println(getBrand()+":"+model+" has NO AutoPilot");
+    }
+    else{
+       System.out.println(getBrand()+":"+model+" AutoPilot Started");
+    }
+  }
+}
+
+
+
+public class Bike extends Vehicle{
+  public String model;
+  public boolean sideCar;
+  public Bike(String x,String y,int a,int b,boolean t){
+    super(x,a);
+    setWheels(b);
+    model=y;
+    sideCar=t;
+  }
+   public String toString(){
+   return super.toString()+" , Model: "+this.model+" ,SideCar: "+sideCar;
+  }
+   public void doAWheelie(){
+     if(sideCar==true){
+       System.out.println("Wheelie Failed. "+getBrand()+":"+model+" has SideCar");
+     }
+     else{
+       System.out.println(getBrand()+":"+model+" is doing Wheelie!!");
+     }
+   }
+}

@@ -1,0 +1,192 @@
+//Task01
+public class Song{
+  public String title;
+  public String name;
+  public int length;
+  public Song next;
+  
+  public Song(String x, String y,int a){
+    this.title=x;
+    this.name=y;
+    this.length=a;
+  }
+  public void songInfo(){
+    System.out.println("Title: "+this.title+", Artist : "+ this.name);
+     System.out.println("Length: "+this.length+" minutes");
+  }
+}
+
+
+
+
+
+//Task02
+public class Playlist{
+  public String name;
+  public int count=1;
+  public Song start;
+  public int counter=0;
+  
+  public Playlist(String x){
+    this.name=x;
+    System.out.println(this.name+" created.");
+  }
+
+
+
+  //Task03
+  public void info(){
+    System.out.println(this.name+" has the following songs:");
+    if(this.start==null){
+      System.out.println("No songs in "+ this.name);
+    }
+    else{
+      Song s=this.start;
+      while(s!=null){
+        System.out.println("Song-"+this.count);
+        s.songInfo();
+        s=s.next;
+        this.count++;
+      }
+      this.count=1;
+    }
+  }  
+
+
+
+  //Task04
+  public void addSong(Song z){
+    if(this.start==null){
+      this.start=z;
+      System.out.println(z.title+" added to First Playlist.");
+    }
+    else{
+      Song s=this.start;
+      while(s.next!=null){
+      s=s.next;
+      }
+      s.next=z;
+      System.out.println(s.next.title+" added to First Playlist.");
+    }
+  }
+
+
+
+
+  //Task05
+  public void addSong(Song s,int a){
+   int index=0;
+   Song temp=this.start;
+   if(a==0){
+     s.next=this.start;
+     this.start=s;
+      System.out.println(s.title+" added to First Playlist "+this.name);
+      }
+   while(temp.next!=null){
+     if(index+1==a){
+       s.next=temp.next;
+       temp.next=s;
+       System.out.println(s.title+" added to First Playlist "+this.name);
+       index++;
+     }
+     else{
+       temp=temp.next;
+       index++;
+     }
+   }
+   if(index<a){
+    System.out.println("Cannot add song to Index "+a);
+   }
+  }
+
+
+
+
+  //Task06
+  public void playSong(String x){
+    Song temp=this.start;
+    while(temp!=null){
+      if(x.equals(temp.title)){
+         System.out.println("Playing "+x+" by "+temp.name);
+         return;
+      }
+      else{
+       temp=temp.next;
+     }
+   }
+    System.out.println(x+" not found in "+this.name);
+}
+
+
+
+
+  //Task07
+  public void playSong(int a){
+     Song temp=this.start;
+     int index=0;
+    while(temp!=null){
+      if(index==a){
+       System.out.println("Playing "+temp.title+" by "+temp.name);
+       index++;
+         return;
+      }
+      else{
+       temp=temp.next;
+       index++;
+     }
+   }
+    System.out.println("Song at Index "+a+" not found in "+this.name);
+}
+
+
+
+
+  //Task08
+  public void deleteSong(String x){
+    Song temp=this.start;
+    while(temp.next!=null){
+      if(temp.title==x){
+        temp=temp.next;
+        this.start=temp;
+         System.out.println(x+" deleted from "+this.name);
+        return;
+      }
+     
+     else if(temp.next.title==x){
+        temp.next=temp.next.next;
+         System.out.println(x+" deleted from "+this.name);
+         return;
+      }
+      else{
+       temp=temp.next;
+     }
+   }
+    System.out.println(x+" not found in "+this.name);
+}
+
+
+
+
+
+  //Task09
+  public int totalSong(){
+    Song temp=this.start;
+    while(temp!=null){
+      this.counter++;
+      temp=temp.next;
+    }
+      return this.counter;
+  }
+
+
+
+
+  //Task10
+  public void merge(Playlist p){
+    Song temp=this.start;
+      while(temp.next!=null){
+        temp=temp.next;
+  }
+      temp.next=p.start;
+  }
+}

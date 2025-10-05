@@ -1,0 +1,289 @@
+//Task01
+public class BBAStudent extends Student{
+   
+  public BBAStudent(){
+    setDepartment("BBA");
+    setName("Default");
+  } 
+  public BBAStudent(String x){
+     setName(x);
+  } 
+  public void details(){
+    super.details();
+  }
+}
+
+
+
+
+
+//Task02
+public class CheckingAccount extends Account{
+  public static int count=0;
+  
+  public CheckingAccount(){
+    super(0.0);
+    count++;
+  }
+  public CheckingAccount(double a){
+    super(a);
+    count++;
+  }
+}
+
+
+
+
+
+//Task03
+public class Dog extends Animal{
+  public String breed;
+  public Dog(String x,int a,String b,String c){
+    super(x,a,b);
+    breed=c;
+  }
+  public void makeSound(){
+   System.out.println(color+" color "+name+" is barking."); 
+  }
+   public String info() {
+    return super.info()+"Breed: "+this.breed;
+   }
+}
+
+
+public class Cat extends Animal{
+  public String breed;
+  public Cat(String x,int a,String b,String c){
+    super(x,a,b);
+    breed=c;
+  }
+  public void makeSound(){
+   System.out.println(color+" color "+name+" is meowing."); 
+  }
+   public String info() {
+    return super.info()+"Breed: "+this.breed;
+   }
+}
+
+
+
+
+
+//Task04
+public class Vehicle2010 extends Vehicle{
+   
+  
+  public void moveLowerLeft(){
+    super.moveDown();
+    super.moveLeft();
+  }
+  public void moveUpperRight(){
+    super.moveUp();
+    super.moveRight();
+  }
+  public void moveLowerRight(){
+    super.moveDown();
+    super.moveRight();
+  }
+}
+
+
+
+
+
+//Task05
+public class ComplexNumber extends RealNumber{
+  public double imagineValue;
+  
+  public ComplexNumber(){
+    super(1.0);
+    imagineValue=1.0;
+  }
+  public ComplexNumber(double a,double b){
+    super(a);
+    imagineValue=b;
+  }
+  public String toString(){
+     return super.toString()+"\nImaginaryPart: "+imagineValue;
+  }
+}
+  
+
+
+
+
+//Task06
+public class Developer extends Employee{
+  public String language;
+     public double salary;
+  public Developer (String x,int a,int b,String y){
+    super(x,a,b);
+    language=y;
+     salary=a;
+  }
+  public void calculateSalary(){
+    if(this.language.equals("Java")){
+      salary=getBaseSalary()+700;
+    }
+  }
+   public void displayInfo(){
+     super.displayInfo();
+     System.out.println("Language: "+this.language);
+     System.out.println("Final Salary: $"+salary);
+   }
+}
+
+
+public class Manager extends Employee{
+   public double bonus;
+   public double salary;
+   
+   public Manager(String x,int a,int b,int c){
+     super(x,a,b);
+     salary=a;
+     bonus=(double)c;
+   }
+   public void calculateSalary(){
+    if(getHoursWorked()>40){
+     salary=getBaseSalary()+(bonus*getBaseSalary())/100;
+     }
+     else{
+       salary=getBaseSalary();
+     }
+   }
+   public void requestIncrement(int a){
+     if(getHoursWorked()>100){
+       double x=a+getBaseSalary();
+     setBaseSalary(x);
+       System.out.println("$"+a+"Increment approved.");
+     }
+     else if(getHoursWorked()>80){
+     double x=(a/2)+getBaseSalary();
+     setBaseSalary(x);
+     System.out.println("$"+(a/2)+" Increment approved.");
+     }
+     else {
+  System.out.println("Increment denied.");
+   }
+   }
+   public void displayInfo(){
+     super.displayInfo();
+     System.out.println("Bonus: "+this.bonus+"%");
+     System.out.println("Final Salary:  $"+salary);
+   }
+}
+   
+ 
+
+
+
+
+
+//Task07
+public class CinemexTicket extends MovieTicket {
+  public String genre;
+  public String id;
+  public String status="Not Paid";
+  public static int count=0;
+  public CinemexTicket(String name,String time,String genre,String date){
+    super(name,date,time,0.0);
+    this.genre=genre;
+    super.seat="Regular";
+    super.setPrice(300.0);
+    count++;
+    id=name+"-R-"+count;
+  }
+  public CinemexTicket(String name,String time,String genre,String date,String seat){
+     super(name,date,time,0.0);
+     super.seat=seat;
+     this.genre=genre;
+     for(int i=0;i<seatTypes.length;i++){
+       if(seat.equals(seatTypes[i])){
+         super.setPrice(seatPrices[i]);
+       }
+     }
+     count++;
+     id=name+"-"+seat.charAt(0)+"-"+count;
+  }
+  public static int getTotalTickets(){
+    return count;
+  }
+  public String confirmPayment(){
+    if(status.equals("Not Paid")){
+    status="Paid";
+    return "Payment Successful.";
+    }
+    else{ 
+      return  "Ticket price is already paid!";
+  }
+  }
+  public void calculateTicketPrice(){
+    String[] r=showtime.split(":");
+    int hour=Integer.parseInt(r[0]);
+    if(hour>=18 && hour<=23){
+      double x=getPrice()+getPrice()*.15;
+      setPrice(x);
+    }
+    System.out.println("Ticket price is calculated successfully.");
+  }
+  
+    public String toString() {
+      return "Ticket ID: "+id+ "\n"+super.toString() + "\nGenre: "+genre+"\nSeat Type: "+seat+"\nPrice: "+getPrice()+"\nStatus: "+status;
+    }
+  
+}
+    
+    
+    
+    
+    
+    
+    
+//Task08
+public class KKTea extends Tea{
+  public int weight;
+  public int number;
+  public static int total_sales=0;
+  public static int regular=0;
+   public static int flavoured=0;
+     
+  public KKTea(int a,int b){
+    super("KK Regular Tea",a);
+    this.number=b;
+    this.weight=b*2;
+  }
+  public static void totalSales(){
+    System.out.println("Total Sales: "+total_sales);
+    System.out.println("KK Regular Tea: "+regular);
+    if(flavoured>0){
+       System.out.println("KK Flavoured Tea: "+flavoured);
+  }
+  }
+  public void productDetail(){
+    super.productDetail();
+     System.out.println("Weight: "+weight +", Tea Bags: "+number);
+  }
+  public static void updateSoldStatusRegular(KKTea t1){
+    if(t1.status==false){
+      t1.status=true;
+      total_sales++;
+      regular++;
+    }
+  }
+}
+
+
+public class KKFlavouredTea extends KKTea {
+  public KKFlavouredTea(String x,int a,int b){
+    super(a,b);
+    super.name="KK "+x+" Tea";
+  }
+  public static void updateSoldStatusFlavoured(KKFlavouredTea t2){
+    if(t2.status==false){
+      t2.status=true;
+      total_sales++;
+      flavoured++;
+    }
+  }
+  }
+  

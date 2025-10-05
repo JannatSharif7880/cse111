@@ -1,0 +1,369 @@
+public class Task01{
+  public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    int sum=0;
+    int max=0;
+    int count=0;
+    int min=0;
+    for(import java.util.Scanner;
+int i=0;i<10;i++){
+      int x=sc.nextInt();
+      if(x>0 && x%2!=0){
+        sum+=x;
+        if(x>max){
+        max=x;
+        min=max;
+        }
+         if(min>x){
+        min=x;
+        } 
+    count++;
+      }
+    }
+    if(count==0){
+      System.out.println("No odd positive numbers found");
+    }
+    else{
+       double avg=(double)sum/count;
+       System.out.println("Sum = " +sum);
+       System.out.println("Minimum = " +min);
+       System.out.println("Maximum = "+max);
+       System.out.println("Average = "+avg);
+    }
+  }
+}
+
+
+
+
+
+import java.util.Scanner;
+public class Task02{
+  public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    int x=sc.nextInt();
+    int y=sc.nextInt();
+    int counter=0;
+    int count=0;
+    if(x<y){
+      for(int i=x;i<=y;i++){
+      for(int j=1;j<=i;j++){
+        if(i%j==0){
+          counter++;
+        }
+      }
+        if(counter==2){     
+          count++;
+        }
+     counter=0;
+    }
+System.out.println("There are "+count+" prime numbers between "+x+" and "+y);
+   }
+    if(x>y){
+      for(int i=y;i<=x;i++){
+       for(int j=1;j<=i;j++){
+        if(i%j==0){
+          counter++;
+        }
+       }
+        if(counter==2){  
+          count++;
+        }
+     counter=0;
+    }
+      System.out.println("There are "+count+" prime numbers between "+y+" and "+x);
+   }
+ }
+}
+    
+
+
+
+
+
+import java.util.Scanner;
+public class Task03{
+  public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    String s1=sc.nextLine();
+    String s2=sc.nextLine();
+    String res=s1+" "+s2;
+    int sum=0;
+    for(int i=0;i<res.length();i++){
+      char ch=res.charAt(i);
+      if((ch>='a'&& ch<='z')||(ch>='A'&&ch<='Z')){
+        sum+=(int)ch;
+      }
+    }
+    System.out.println(sum);
+  }
+}
+      
+    
+    import java.util.Scanner;
+public class Task04{
+  public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    String s1=sc.nextLine();
+    String res="";
+    for(int i=0;i<s1.length();i++){
+      char ch=s1.charAt(i);
+      if(ch>='a' && ch<='z'){
+        if(ch=='a'){
+            res+='z';
+        }
+        else{
+        int x=(int)ch;
+      int y=x-1;
+      char ch2=(char)y;
+      res+=ch2;
+    }
+   }
+    }
+     System.out.println(res);
+  }
+}
+
+
+
+
+
+import java.util.Scanner;
+import java.util.Arrays;
+public class Task05{
+  public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    int len=sc.nextInt();
+    int[] arr=new int[len];
+    for(int i=0;i<len;i++){
+      arr[i]=sc.nextInt();
+    }
+    for(int i=0;i<len/2;i++){
+      int temp=arr[i];
+      arr[i]=arr[len-1-i];
+      arr[len-1-i]=temp;
+    }
+    for(int i=0;i<len;i++){
+      System.out.print(arr[i]+" ");
+    }
+  }
+}
+
+
+
+
+
+
+import java.util.Scanner;
+import java.util.Arrays;
+public class Task06{
+  public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    int N=sc.nextInt();
+    int[] arr=new int[N];
+    boolean[] barray=new boolean[N];
+    for(int i=0;i<N;i++){
+      arr[i]=sc.nextInt();
+    }
+     int count=0;
+    for(int i=0;i<N;i++){
+      if(!barray[i]){
+         count=0;
+           for(int j=i;j<N;j++){
+              if(arr[i]==arr[j]){
+                count++;
+                 barray[j]=true;
+               }
+            }
+          System.out.println(arr[i]+"-"+count+" times");
+      }
+   }
+ }
+}
+
+
+
+
+
+import java.util.Scanner;
+import java.util.Arrays;
+public class Task07{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int N=sc.nextInt();
+int total=1;
+int count=0;
+double[] input=new double[N];
+double[] newarr=new double[total];
+newarr[0]= input[0];
+ for(int i=0;i<N;i++){
+          double numb=sc.nextDouble();
+            input[i]=numb;
+             if(input[i-1]!=input[i]){
+               newarr[total]=input[i];
+               total+=1;
+             }
+             else{
+               count++;
+             }
+           }
+ System.out.println(Arrays.toString(newarr));
+ System.out.println("Removed elements : "+count);
+}
+}
+
+
+
+
+import java.util.Scanner;
+import java.util.Arrays;
+public class Task08{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int row=sc.nextInt();
+int col=sc.nextInt();
+int[][] twoD=new int [row][col];
+int[] oneD=new int[row*col];
+int i=0;
+for(int r=0;r<row;r++){
+  for(int c=0;c<col;c++){
+    twoD[r][c]=sc.nextInt();
+    oneD[i]=twoD[r][c];
+    i++;
+  }
+}
+for(int r=0;r<row;r++){
+  for(int c=0;c<col;c++){
+    System.out.print(twoD[r][c]+" ");
+  }
+   System.out.println();
+}
+System.out.print(Arrays.toString(oneD));
+ }
+}
+
+
+
+import java.util.Scanner;
+import java.util.Arrays;
+public class Task09{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int [ ] [ ] A = {{1,  0,  0,  1},
+                 {0,  1,  0,  0},
+                 {1,  0,  1,  0},
+                 {0,  1,  0,  1}};
+int row=A.length;
+int col=A[0].length;
+boolean isiden=true;
+  for(int r=0;r<row;r++){
+    for(int c=0;c<col;c++){
+      if(r!=c && A[r][c]!=0){
+       isiden=false;
+       break;
+      }
+      else if(r==c && A[r][c]!=1){
+        isiden=false;
+       break;
+      }
+      if(isiden==false){
+        break;
+      }
+      else{
+        isiden=true;
+      }
+    }
+  }
+  if(isiden==true){
+  System.out.println("Identity matrix");
+  }
+  else{
+    System.out.println("Not an Identity matrix");
+   }
+ }
+}
+      
+    
+  
+
+import java.util.Scanner;
+public class Task10{
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int [][] arr2D = {{0, 0, 10, 0, -1},
+                      {0, -1, 0, 0, -1},
+                      {-1, 0, -1, 0, 0},
+                      {0, -1, 7, 0, -1},
+                      {0, -1, 0, -1, 0}};
+    
+    System.out.println("Initial Map:");
+    printMap(arr2D);
+    int row = arr2D.length;
+    int col = arr2D[0].length;
+    int row_pos = -1, col_pos = -1;
+    for(int r=0;r<row;r++){
+      for(int c=0;c<col;c++){
+        if(arr2D[r][c]==7){
+         row_pos =r;
+         col_pos =c;
+        }
+      }
+    }
+    int turns = 5;
+    while (turns > 0) {
+      int new_row = row_pos, new_col = col_pos;
+      System.out.printf("Enter move %d: ",(6-turns));
+      String inp = sc.nextLine();
+       if(inp.equals("UP")){
+          row_pos=row_pos-1;
+        }
+      else if(inp.equals("DOWN")){
+             row_pos=row_pos+1;
+      }
+      else if(inp.equals("LEFT")){
+          col_pos=col_pos-1;
+      }
+       else if(inp.equals("RIGHT")){
+         col_pos=col_pos+1;
+       }
+             
+      if(row_pos>=row || col_pos>=col || row_pos<0 || col_pos<0){
+        System.out.println("Player fell outside the playing area. Game over!");
+        break;
+      }
+      else if(arr2D[row_pos][col_pos]==-1){
+        System.out.println("Player stepped on mine. Game over!");
+        break;
+      }
+      else if(arr2D[row_pos][col_pos]==10){
+        System.out.println("Treasure found. You win!");
+        System.out.println("Final state:");
+      printMap(arr2D);
+        break;
+      }
+        else{
+      arr2D[new_row][new_col]=0;
+      arr2D[row_pos][col_pos]=7;
+        }
+       System.out.println("Current state:");
+      printMap(arr2D);
+      turns--;
+      if (turns == 0) {
+      System.out.println("Failed to find the treasure.");
+      }
+    }
+  }
+  public static void printMap(int[][] arr) {
+    int row = arr.length;
+    int col = arr[0].length;
+    for(int r=0;r<row;r++){
+      for(int c=0;c<col;c++){
+        System.out.print(arr[r][c]+" ");
+      }
+      System.out.println();
+  }
+ }
+}
+           
+           
+      

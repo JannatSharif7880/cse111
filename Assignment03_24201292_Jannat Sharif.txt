@@ -1,0 +1,305 @@
+//TASK01
+public class BankAccount{
+  public int num=0;
+  public String type="Not Set";
+  
+  public String printDetails(){
+ return "Account No :"+this.num +"\n"+"Type :"+this.type;
+  }
+  public void setInfo(int a,String x){
+    this.num=a;
+    this.type=x;
+    System.out.println("Account information updated!");
+  }
+}
+
+
+
+//TASK02
+public class Shape{
+  public String name;
+  public double area;
+  
+  public void setParameters(String x,int a){
+  this.name=x;
+  this.area=Math.PI*a*a;
+}
+public void setParameters(String x,int a,int b){
+  this.name=x;
+  this.area=.5*a*b;
+}
+public void setParameters(String x,double a,double b){
+  this.name=x;
+  this.area=a*b;
+}
+public String details(){
+  return "Shape name :"+this.name +"\n"+ "Area :"+this.area;
+}
+}
+
+
+
+
+
+//TASK03
+public class Shelf{
+  public int capacity=0;
+  public int number=0;
+  
+  public void showDetails(){
+    System.out.println("Shelf capacity :"+this.capacity);
+    System.out.println("Number of books :"+this.number);
+  }
+  public void addBooks(int a){
+    int x=this.number+a;
+    if(x<capacity){
+         this.number+=a;
+       System.out.println(a+" books added to shelf");
+    }
+    else if(capacity==0){
+      System.out.println("Zero capacity. Cannot add books");
+    }
+    else{
+      System.out.println("Exceeds capacity");
+  }
+  }
+}
+  
+
+
+
+//Task04
+public class Student{
+  public String name="Not Set";
+  public String department="CSE";
+  public double cgpa=0.0;
+  public int credit=9;
+  public String status="Not Set";
+  
+  public void showDetails(){
+    System.out.println("Name :"+this.name);
+    System.out.println("Department :"+this.department);
+    System.out.println("CGPA :"+this.cgpa);
+    System.out.println("Credits :"+this.credit);
+    System.out.println("Scholarship Status :"+this.status);
+  }
+  public void updateDetails(String x, double a, int b){
+  this.name=x;
+  this.cgpa=a;
+  this.credit=b;
+}
+public void updateDetails(String x, double a){
+  this.name=x;
+  this.cgpa=a;
+}
+public void updateDetails(String x, double a, int b,String y){
+  this.name=x;
+  this.cgpa=a;
+  this.credit=b;
+  this.department=y;
+}
+public void checkScholarshipEligibility(){
+ if(this.cgpa>=3.5 && this.cgpa<3.7){
+    System.out.println(this.name+" is eligible for Need based for scholarship.");
+    this.status="Need based scholarship";
+  }
+   else if(this.cgpa>3.7){
+    System.out.println(this.name+" is eligible for Merit based for scholarship.");
+    this.status="Merit based scholarship";
+  }
+   else if(this.cgpa>=3.5 && this.credit>10){
+    System.out.println(this.name+" is eligible for scholarship.");
+    this.status="eligible for scholarship";
+  }
+   else {
+    System.out.println(this.name+" is not eligible for scholarship.");
+    this.status="No scholarship";
+  }
+ }  
+}
+
+
+
+
+
+//Task05
+public class Library{
+  public int capacity=0;
+  public String name;
+  public int book=0;
+   public String[] books;
+  public void setBookCapacity(int a){
+    this.capacity=a;
+  this.books=new String[this.capacity];
+  }
+  public void addBook(String x){
+    if(this.capacity>book){
+      this.books[book]=x;
+      book++;
+      System.out.println("Book "+"'"+x+"'" +"added to the library");
+    }
+    else{
+System.out.println("Exceeds maximum capacity. You can't add more than "+this.capacity+" books");
+    }
+  }
+  public void printDetail(){
+   System.out.println("Maximum Capacity: "+this.capacity);
+System.out.println("Total Books: "+this.book);
+System.out.println("Book list:");
+if(this.book>0){
+      for(int i=0;i<this.capacity;i++){
+        if(books[i]!=null){
+          System.out.println(this.books[i]+" ");
+        }
+      }
+    }
+  }
+}
+
+
+
+
+//TASK06
+public class TaxiLagbe{
+  public String number;
+  public String area;
+  public int passengers=0;
+  public int fare=0;
+  public int count=0;
+  public int capacity=4;
+  public String[] list=new String[capacity];
+  public void storeInfo(String x,String y){
+    this.number=x;
+    this.area=y;
+  }  
+  public void printDetails(){
+      System.out.println("Taxi number :"+this.number);
+      System.out.println("This taxi can cover "+this.area+" area");
+    System.out.println("Total passenger : " +this.passengers);
+    System.out.println("Passenger list :" );
+    if(this.passengers>0){
+      for(int i=0;i<this.capacity;i++){
+        if(list[i]!=null){
+          System.out.println(this.list[i]+" ");
+        }
+      }
+    }
+    System.out.println("Total coolected Fare :" +this.fare+" Taka");
+  }
+  public void addPassenger(String x, int i){
+    if(this.passengers<capacity){
+    this.passengers+=1;
+    this.fare+=i;
+    this.list[count]=x;
+    System.out.println("Dear "+this.list[count]+"! Welcome to TaxiLagbe");
+    count++;
+  }
+    if(this.passengers==capacity){
+       System.out.println("Taxi Full! No more passengers can be added");
+    }
+  }
+  public void addPassenger(String x, int i,String y,int b){
+    addPassenger(x,i);
+    addPassenger(y,b);
+}
+  }
+
+
+
+
+//Task07
+public class Cart{ 
+  public int capacity=3;
+  public double price;
+  public String[] items=new String[capacity];
+  public double[] prices=new double[capacity];
+  public int count=0;
+  public int number;
+  public double discount=0.0;
+  
+   
+  public void create_cart(int x){
+    this.number=x;
+  }
+  
+  public void addItem(String x, double a){
+    if(this.count<this.capacity){
+    this.items[this.count]=x;
+    this.prices[this.count]=a;
+    System.out.println(this.items[this.count]+" added to cart "+this.number);
+    System.out.println("You have "+(this.count+1)+" item(s) in your cart now.");
+     this.count++;
+    }
+    else{
+     System.out.println("You already have 3 items on your cart.");
+    }
+  }
+  public void addItem(double a,String x){
+    if(this.count<this.capacity){
+    this.items[this.count]=x;
+    this.prices[this.count]=a;
+    System.out.println(this.items[this.count]+" added to cart "+this.number);
+    System.out.println("You have "+(this.count+1)+" item(s) in your cart now.");
+    this.count++;
+    }
+    else{
+     System.out.println("You already have 3 items on your cart.");
+    }
+  }
+  
+  public void giveDiscount(double a){
+    this.discount=a;
+  }
+  public void cartDetails(){
+     if(this.count>0){
+       this.price=0.0;
+      for(int i=0;i<this.count;i++){
+          System.out.println(this.items[i]+" - "+this.prices[i]);
+          this.price+=this.prices[i];
+        }
+      }
+     this.price=((this.price)-((this.price)*this.discount/100));
+  System.out.println("Discount applied : "+this.discount+"%");
+   System.out.println("Total price : "+this.price);
+ }
+}
+
+
+
+
+//TASK08
+public class Reader{
+  public String name;
+  public int capacity;
+  public String[] books;
+  public int count=0;
+  
+  public String createReader(String x,int a){
+    this.name=x;
+    this.capacity=a;
+    this.books=new String[capacity];
+  return "A new reader is created!";
+  }
+  public void addBook(String x){
+    if(this.count<this.capacity){
+      this.books[this.count]=x;
+      this.count++;
+    }
+    else{
+      System.out.println("No more capacity");
+    }
+  }
+  public void readerInfo(){
+    System.out.println("Name :" +this.name);
+      System.out.println("Capacity :" +this.capacity);
+      System.out.println("Books :");
+       if(this.count>0){
+      for(int i=0;i<this.count;i++){
+          System.out.println("Book "+(i+1)+" : "+this.books[i]);
+      }
+       }
+       else if(this.count==0){
+         System.out.println("No books added yet");
+       }
+  }
+}

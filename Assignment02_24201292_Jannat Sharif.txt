@@ -1,0 +1,185 @@
+//Task01
+//A
+public class UniversityTester{
+  public static void main(String[] args){
+    University u1=new University();
+    University u2=new University();
+    System.out.println(u1);
+     System.out.println(u2);
+  }
+}
+
+//B
+public class UniversityTester{
+  public static void main(String[] args){
+    University u1=new University();
+    University u2=new University();
+    System.out.println(u1);
+    System.out.println(u2);
+    System.out.println(u1.name);
+    System.out.println(u2.name);
+    System.out.println(u1.country);
+    System.out.println(u2.country);
+u1.name= "Imperial College London";    
+u2.name="England";
+u1.country="BRAC University";
+u2.country="Bangladesh";
+    System.out.println(u1);
+    System.out.println(u2);
+    System.out.println(u1.name);
+    System.out.println(u2.name);
+    System.out.println(u1.country);
+    System.out.println(u2.country);
+  }
+}
+     
+
+
+//Task02
+public class Student{
+  public String name="Default";
+  public int id;
+}
+
+
+
+//Task03
+public class CSECourse{
+  public String courseName=" Programming Language II";
+  public String courseCode="CSE111";
+  public int credit=3;
+}
+
+
+
+//Task04
+public class ImaginaryNumber{
+  public int realPart;
+  public int imaginaryPart;
+  public void printNumber(){
+System.out.println(this.realPart+" + " +this.imaginaryPart+"i");
+  }
+}
+
+
+
+//Task05
+public class Course{
+  public String name;
+  public String code;
+  public int credit;
+  public void updateDetails(String name, String code, int credit){
+    this.name=name;
+    this.code=code;
+    this.credit=credit;
+  }
+  public void displayCourse(){
+    System.out.println("Course Name: "+ name);
+    System.out.println("Course Code: "+code);
+    System.out.println("Course Credit: "+credit);
+  }
+}
+
+
+
+
+//Task06
+public class Assignment{
+  public int tasks;
+  public String difficulty;
+  public boolean submission=false;
+  public void printDetails(){
+   System.out.println("Number of tasks :"+this.tasks);
+    System.out.println("Difficulty level :"+this.difficulty);
+     System.out.println("Submission required :"+submission);
+  }
+  public String makeOptional(){
+    if(submission==true){
+    return "Assignment will not require submission";
+    }
+      else{
+    return "Submission is already not required";
+      }
+    }
+}
+
+
+
+//Task07
+public class CellPhone{
+  public String model="unknown";
+  public int counter=0;
+  public String[] arr=new String[3];
+  public void storeContact(String x){
+    if(counter<arr.length){
+      arr[counter]=x;
+      System.out.println("Contact saved");
+      counter++;
+    }
+    else{
+      System.out.println("Memory full. New contact can't be stored.");
+    }
+  }
+  public void printDetails(){
+    System.out.println("Phone model "+this.model); 
+    System.out.println("Contacts stored "+counter);
+    if(counter!=0){
+      System.out.println("Stored contacts :");
+    }
+    for(int i=0;i<counter;i++){
+     System.out.println(arr[i]);
+    }
+    }
+  }
+
+
+
+
+//Task08
+public class Employee{
+  public String name;
+  public double salary=30000.0;
+  public String designation="junior";
+  public double tax=0.0;
+  public void newEmployee(String x){
+    this.name=x;
+  }
+  public void displayInfo(){
+    System.out.println("Employee name: "+this.name);
+    System.out.println("Employee salary: "+this.salary);
+    System.out.println("Employee name: "+this.designation);
+  }
+  public void calculateTax(){
+    if(this.salary<=30000.0){
+      System.out.println("No need to pay tax");
+    }
+    else if(this.salary>30000.0 && this.salary<=50000.0){
+      this.tax=(this.salary *0.1);
+      System.out.println(this.name +" Tax Amount: "+this.tax);
+    }
+    else if(this.salary>50000.0){
+      this.tax=(this.salary*0.3);
+      System.out.println(this.name +" Tax Amount: "+this.tax);
+    }
+  }
+  public void promoteEmployee(String y){
+    this.designation=y;
+    if(y.equals("senior")){
+      this.salary=this.salary+25000;
+      System.out.println(this.name +" has been promoted to "+this.designation);
+      System.out.println("New salary : "+this.salary);
+    }
+    if(y.equals("lead")){
+      this.salary=this.salary+50000;
+      System.out.println(this.name +" has been promoted to "+this.designation);
+      System.out.println("New salary : "+this.salary);
+    }
+     if(y.equals("manager")){
+      this.salary=this.salary+75000;
+      System.out.println(this.name +" has been promoted to "+this.designation);
+      System.out.println("New salary : "+this.salary);
+    }
+  }
+}
+
+     
